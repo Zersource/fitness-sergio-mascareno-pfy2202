@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom'
+import { Route, Routes } from 'react-router'
 import Layout from '../components/Layout'
 import DetalleEntrenamiento from '../pages/DetalleEntrenamiento'
 import Entrenamientos from '../pages/Entrenamientos'

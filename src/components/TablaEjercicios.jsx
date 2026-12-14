@@ -1,3 +1,8 @@
+/**
+ * Tabla con los ejercicios de un entrenamiento.
+ * @param {{ ejercicios: Array<{ nombre: string, series: number, repeticiones: string }> }} props
+ *   "repeticiones" es texto porque puede indicar cantidad o tiempo.
+ */
 export default function TablaEjercicios({ ejercicios }) {
   return (
     <table className="ejercicios">

@@ -1,16 +1,5 @@
-import { BASE } from '../config.js'
-
-// Error de la API con un mensaje pensado para mostrárselo a la persona.
-export class ErrorApi extends Error {
-  constructor(mensaje, { tipo = 'desconocido', estado = null } = {}) {
-    super(mensaje)
-    this.name = 'ErrorApi'
-    this.tipo = tipo
-    this.estado = estado
-  }
-}
-
-const TIEMPO_MAXIMO_MS = 8000
+import { BASE, TIEMPO_MAXIMO_MS } from '../config.js'
+import { ErrorApi } from './errores.js'
 
 // Cliente REST: GET <base>api/entrenamientos
 export async function listarEntrenamientos({ base = BASE, signal } = {}) {

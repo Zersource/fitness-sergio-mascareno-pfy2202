@@ -2,6 +2,7 @@
 import { renderHook, waitFor } from '@testing-library/react'
 import { EntrenamientosProvider, useEntrenamientos } from './EntrenamientosContext'
 import { registrarPedidos } from '../utilidadesPrueba'
+import { BASE } from '../config'
 
 it('pide la lista una vez y la comparte', async () => {
   const pedidos = registrarPedidos()
@@ -10,7 +11,7 @@ it('pide la lista una vez y la comparte', async () => {
   expect(result.current.estado).toBe('cargando')
   await waitFor(() => expect(result.current.estado).toBe('listo'))
   expect(result.current.entrenamientos).toHaveLength(6)
-  expect(pedidos).toEqual(['GET /api/entrenamientos'])
+  expect(pedidos).toEqual([`GET ${BASE}api/entrenamientos`])
 })
 
 it('avisa si se usa fuera de su proveedor', () => {

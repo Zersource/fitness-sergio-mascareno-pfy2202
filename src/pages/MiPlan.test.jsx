@@ -4,6 +4,7 @@ import { http, HttpResponse } from 'msw'
 import { servidor } from '../mocks/server'
 import { CLAVE_PLAN, leerPlan } from '../utils/almacenPlan'
 import { renderizarApp } from '../utilidadesPrueba'
+import { BASE } from '../config'
 
 const conPlan = (plan) => localStorage.setItem(CLAVE_PLAN, JSON.stringify(plan))
 
@@ -36,7 +37,7 @@ it('marca como completado, desmarca y quita', async () => {
 })
 
 it('muestra el error si no se puede cargar la lista', async () => {
-  servidor.use(http.get('/api/entrenamientos', () => new HttpResponse(null, { status: 500 })))
+  servidor.use(http.get(`${BASE}api/entrenamientos`, () => new HttpResponse(null, { status: 500 })))
   renderizarApp('/mi-plan')
   expect(await screen.findByRole('alert')).toHaveTextContent('No pudimos cargar tu plan')
 })

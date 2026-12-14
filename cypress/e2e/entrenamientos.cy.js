@@ -1,9 +1,6 @@
 // Pruebas E2E: cuatro flujos principales hechos como los haría una persona.
 // Los datos llegan desde el backend simulado con MSW (REST para la lista, GraphQL para el detalle).
 
-const menu = () => cy.get('nav[aria-label="Menú principal"]')
-const tarjetas = () => cy.get('[data-testid="tarjeta-entrenamiento"]')
-
 describe('Seguimiento de Entrenamientos - Pruebas E2E', () => {
   beforeEach(() => {
     cy.visit('/')
@@ -11,20 +8,20 @@ describe('Seguimiento de Entrenamientos - Pruebas E2E', () => {
 
   it('Flujo 1: revisa los entrenamientos disponibles y recorre el menú', () => {
     cy.contains('h1', 'Entrenamientos disponibles').should('be.visible')
-    tarjetas().should('have.length', 6)
+    cy.tarjetas().should('have.length', 6)
     cy.contains('Caminata por intervalos').should('be.visible')
     cy.contains('Duración: 30 minutos').should('be.visible')
 
-    menu().contains('a', 'Mi plan').click()
+    cy.irDesdeElMenu('Mi plan')
     cy.location('hash').should('eq', '#/mi-plan')
     cy.contains('Aún no registras entrenamientos').should('be.visible')
 
-    menu().contains('a', 'Entrenamientos').click()
-    tarjetas().should('have.length', 6)
+    cy.irDesdeElMenu('Entrenamientos')
+    cy.tarjetas().should('have.length', 6)
   })
 
   it('Flujo 2: ve el detalle con ejercicios, repeticiones y calorías', () => {
-    cy.get('a[aria-label="Ver detalle de Fuerza de tren inferior"]').click()
+    cy.verDetalle('Fuerza de tren inferior')
 
     cy.location('hash').should('eq', '#/entrenamientos/tren-inferior')
     cy.title().should('eq', 'Fuerza de tren inferior | Seguimiento de Entrenamientos')
@@ -38,11 +35,11 @@ describe('Seguimiento de Entrenamientos - Pruebas E2E', () => {
   })
 
   it('Flujo 3: registra un entrenamiento en el plan y hace el seguimiento', () => {
-    cy.get('a[aria-label="Ver detalle de Movilidad general"]').click()
+    cy.verDetalle('Movilidad general')
     cy.contains('button', 'Registrar en mi plan').click()
     cy.contains('Este entrenamiento está en tu plan.').should('be.visible')
 
-    menu().contains('a', 'Mi plan (1)').click()
+    cy.irDesdeElMenu('Mi plan (1)')
     cy.contains('Completados: 0 de 1').should('be.visible')
     cy.get('input[aria-label="Completado: Movilidad general"]').check()
     cy.contains('Completados: 1 de 1').should('be.visible')
@@ -59,7 +56,7 @@ describe('Seguimiento de Entrenamientos - Pruebas E2E', () => {
     cy.visit('/#/entrenamientos/nadar')
     cy.get('[role="alert"]').should('contain', 'Entrenamiento no encontrado').and('contain', 'nadar')
     cy.contains('a', 'Ver todos los entrenamientos').click()
-    tarjetas().should('have.length', 6)
+    cy.tarjetas().should('have.length', 6)
 
     cy.visit('/#/pagina-que-no-existe')
     cy.contains('h1', 'Página no encontrada').should('be.visible')

@@ -1,10 +1,16 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 
-// Muestra un error y una forma de salir: reintentar o volver a la lista.
-export default function MensajeError({ titulo, mensaje, onReintentar, volver = false }) {
+/**
+ * Muestra un error y una forma de salir: reintentar o volver a la lista.
+ * @param {{ titulo: string, mensaje: string, onReintentar?: () => void, volver?: boolean, paginaCompleta?: boolean }} props
+ *   "paginaCompleta" deja el título como encabezado principal cuando el error es todo el contenido.
+ */
+export default function MensajeError({ titulo, mensaje, onReintentar, volver = false, paginaCompleta = false }) {
+  const Titulo = paginaCompleta ? 'h1' : 'h2'
+
   return (
     <div className="error" role="alert">
-      <h2>{titulo}</h2>
+      <Titulo>{titulo}</Titulo>
       <p>{mensaje}</p>
       <div className="acciones">
         {onReintentar && (

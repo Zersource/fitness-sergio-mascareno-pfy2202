@@ -2,12 +2,11 @@
 import { ApolloProvider } from '@apollo/client'
 import { render } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter } from 'react-router'
 import { clienteApollo } from './api/graphql'
 import { EntrenamientosProvider } from './context/EntrenamientosContext'
 import { PlanProvider } from './context/PlanContext'
 import AppRoutes from './routes/AppRoutes'
-import { OPCIONES_ROUTER } from './routes/opcionesRouter'
 import { servidor } from './mocks/server'
 
 // Dibuja la aplicación completa partiendo en la dirección indicada.
@@ -17,7 +16,7 @@ export function renderizarApp(direccion = '/') {
     <ApolloProvider client={clienteApollo}>
       <EntrenamientosProvider>
         <PlanProvider>
-          <MemoryRouter initialEntries={[direccion]} future={OPCIONES_ROUTER}>
+          <MemoryRouter initialEntries={[direccion]}>
             <AppRoutes />
           </MemoryRouter>
         </PlanProvider>
@@ -32,7 +31,7 @@ export function renderizarConPlan(elemento) {
   const usuario = userEvent.setup()
   const vista = render(
     <PlanProvider>
-      <MemoryRouter future={OPCIONES_ROUTER}>{elemento}</MemoryRouter>
+      <MemoryRouter>{elemento}</MemoryRouter>
     </PlanProvider>,
   )
   return { usuario, ...vista }

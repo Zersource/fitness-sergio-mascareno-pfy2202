@@ -1,7 +1,10 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { usePlan } from '../context/PlanContext'
 
-// Registra el entrenamiento en el plan; si ya está, lo indica.
+/**
+ * Registra el entrenamiento en el plan; si ya está, lo indica.
+ * @param {{ id: string }} props Identificador del entrenamiento.
+ */
 export default function BotonPlan({ id }) {
   const { plan, registrar } = usePlan()
 

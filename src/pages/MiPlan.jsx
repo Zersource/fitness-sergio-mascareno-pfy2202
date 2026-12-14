@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import Cargando from '../components/Cargando'
 import MensajeError from '../components/MensajeError'
 import { useEntrenamientos } from '../context/EntrenamientosContext'
@@ -12,7 +12,7 @@ export default function MiPlan() {
   useTitulo('Mi plan')
 
   if (estado === 'cargando') return <Cargando mensaje="Cargando tu plan..." />
-  if (estado === 'error') return <MensajeError titulo="No pudimos cargar tu plan" mensaje={error.message} onReintentar={reintentar} />
+  if (estado === 'error') return <MensajeError titulo="No pudimos cargar tu plan" mensaje={error.message} onReintentar={reintentar} paginaCompleta />
 
   // Se descartan los registros de entrenamientos que ya no existen
   const registros = plan

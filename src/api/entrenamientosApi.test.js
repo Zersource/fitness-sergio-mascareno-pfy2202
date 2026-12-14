@@ -2,8 +2,9 @@
 import { http, HttpResponse, delay } from 'msw'
 import { servidor } from '../mocks/server'
 import { listarEntrenamientos } from './entrenamientosApi'
+import { BASE } from '../config'
 
-const responder = (resolver) => servidor.use(http.get('/api/entrenamientos', resolver))
+const responder = (resolver) => servidor.use(http.get(`${BASE}api/entrenamientos`, resolver))
 
 describe('listarEntrenamientos', () => {
   afterEach(() => jest.useRealTimers())

@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router'
 import { useQuery } from '@apollo/client'
 import { DETALLE_ENTRENAMIENTO } from '../api/graphql'
 import BotonPlan from '../components/BotonPlan'
@@ -11,6 +11,7 @@ import { useTitulo } from '../hooks/useTitulo'
 // Mensaje para la persona a partir de un error de Apollo (de red o devuelto por la API GraphQL)
 function mensajeDeError(error) {
   if (error.graphQLErrors?.length) return error.graphQLErrors[0].message
+  if (error.networkError?.tipo === 'tiempo') return error.networkError.message
   return 'No se pudo conectar con el servidor. Intenta de nuevo.'
 }
 
@@ -41,9 +42,9 @@ export default function DetalleEntrenamiento() {
   useTitulo(entrenamiento ? entrenamiento.titulo : 'Detalle')
 
   if (estado === 'cargando') return <Cargando mensaje="Cargando entrenamiento..." />
-  if (estado === 'error') return <MensajeError titulo="No pudimos cargar el entrenamiento" mensaje={error.message} onReintentar={reintentar} volver />
+  if (estado === 'error') return <MensajeError titulo="No pudimos cargar el entrenamiento" mensaje={error.message} onReintentar={reintentar} volver paginaCompleta />
   if (!entrenamiento) {
-    return <MensajeError titulo="Entrenamiento no encontrado" mensaje={`No tenemos un entrenamiento llamado "${entrenamientoId}".`} volver />
+    return <MensajeError titulo="Entrenamiento no encontrado" mensaje={`No tenemos un entrenamiento llamado "${entrenamientoId}".`} volver paginaCompleta />
   }
 
   return (

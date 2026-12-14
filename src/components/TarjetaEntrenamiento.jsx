@@ -1,5 +1,10 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 
+/**
+ * Tarjeta de un entrenamiento del listado.
+ * @param {{ entrenamiento: { id: string, titulo: string, duracion: number, categoria: string } }} props
+ *   La duración va en minutos.
+ */
 export default function TarjetaEntrenamiento({ entrenamiento }) {
   const { id, titulo, duracion, categoria } = entrenamiento
 

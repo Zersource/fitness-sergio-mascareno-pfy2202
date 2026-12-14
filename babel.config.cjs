@@ -1,5 +1,5 @@
 // Babel solo lo usa Jest: convierte JSX y los "import" a un formato que Jest entiende.
-// La aplicacion la sigue compilando Vite.
+// La aplicación la sigue compilando Vite.
 
 // La variable "import.meta.env" es propia de Vite y no existe en Jest. En las pruebas se reemplaza por la
 // ruta base de desarrollo ('/'), que es la misma que usa "npm start".

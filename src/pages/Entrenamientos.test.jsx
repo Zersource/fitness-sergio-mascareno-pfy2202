@@ -3,6 +3,7 @@ import { screen } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
 import { servidor } from '../mocks/server'
 import { renderizarApp } from '../utilidadesPrueba'
+import { BASE } from '../config'
 
 it('lista los entrenamientos con su categoría', async () => {
   renderizarApp('/')
@@ -13,7 +14,7 @@ it('lista los entrenamientos con su categoría', async () => {
 })
 
 it('muestra el error y se recupera al reintentar', async () => {
-  servidor.use(http.get('/api/entrenamientos', () => new HttpResponse(null, { status: 500 }), { once: true }))
+  servidor.use(http.get(`${BASE}api/entrenamientos`, () => new HttpResponse(null, { status: 500 }), { once: true }))
   const { usuario } = renderizarApp('/')
 
   expect(await screen.findByRole('alert')).toHaveTextContent('El servidor tuvo un problema.')

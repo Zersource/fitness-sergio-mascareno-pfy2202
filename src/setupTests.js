@@ -4,7 +4,7 @@ import { cleanup } from '@testing-library/react'
 import { clienteApollo } from './api/graphql'
 import { servidor } from './mocks/server'
 
-// Un pedido sin respuesta simulada se rechaza con error: nada sale a una red real.
+// Un pedido sin respuesta simulada falla con error: nada sale a una red real.
 beforeAll(() => servidor.listen({ onUnhandledRequest: 'error' }))
 
 afterEach(async () => {

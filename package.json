@@ -20,13 +20,13 @@
     "graphql": "^16.15.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^6.30.6"
+    "react-router": "^7.18.7"
   },
   "devDependencies": {
     "@babel/core": "^7.29.16",
     "@babel/preset-env": "^7.29.14",
     "@babel/preset-react": "^7.29.7",
-    "@eslint/js": "^10.0.1",
+    "@eslint/js": "^9.39.0",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.3",
@@ -34,8 +34,8 @@
     "@vitejs/plugin-react": "^6.3.0",
     "babel-jest": "^30.5.2",
     "cypress": "^15.21.2",
-    "eslint": "^10.16.0",
-    "eslint-plugin-cypress": "^7.2.0",
+    "eslint": "^9.39.0",
+    "eslint-plugin-cypress": "^6.4.4",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
     "jest": "^30.5.2",
@@ -43,7 +43,9 @@
     "jest-fixed-jsdom": "^0.0.11",
     "msw": "^2.15.0",
     "start-server-and-test": "^2.1.5",
-    "vite": "^8.3.8"
+    "vite": "^8.3.8",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2"
   },
   "msw": {
     "workerDirectory": [
@@ -59,8 +61,6 @@
       "src/**/*.{js,jsx}"
     ],
     "coveragePathIgnorePatterns": [
-      "/src/main.jsx",
-      "/src/mocks/",
       "/src/setupTests.js",
       "/src/utilidadesPrueba.jsx"
     ],

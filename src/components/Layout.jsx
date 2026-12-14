@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet } from 'react-router'
 import { usePlan } from '../context/PlanContext'
 
 export default function Layout() {
@@ -6,7 +6,7 @@ export default function Layout() {
 
   return (
     <div className="sitio">
-      <a className="saltar" href="#contenido" onClick={(e) => saltarAlContenido(e)}>
+      <a className="saltar" href="#contenido" onClick={saltarAlContenido}>
         Saltar al contenido
       </a>
       <header className="encabezado">

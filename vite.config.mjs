@@ -3,6 +3,6 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  // Puerto fijo: Cypress espera la aplicacion en http://localhost:5173
+  // Puerto fijo: Cypress espera la aplicación en http://localhost:5173
   server: { port: 5173, strictPort: true },
 })
